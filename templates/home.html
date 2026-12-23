@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Головна{% endblock %}
+{% block content %}
+<section class="hero">
+    <div class="container hero__row">
+        <div class="hero__text">
+            <p class="tag">Нові надходження щотижня</p>
+            <h1>Настільні ігри для всієї компанії</h1>
+            <p>Стратегії, сімейні та вечіркові ігри, кооперативи й доповнення. Допоможемо обрати гру під вашу компанію, вік і настрій вечора.</p>
+            <a class="btn" href="{{ url_for('shop.shop') }}">Перейти до каталогу</a>
+        </div>
+        <div class="hero__art" aria-hidden="true">
+            <div class="die die--1">⚃</div>
+            <div class="die die--2">⚄</div>
+            <div class="meeple">♟</div>
+        </div>
+    </div>
+</section>
+
+<section class="container section">
+    <h2>Хіти тижня</h2>
+    {% if not games %}<p>Каталог поки порожній. Запустіть <code>python seed_data.py</code>.</p>{% endif %}
+    <div class="cards">
+        {% for game in games %}
+        <article class="card">
+            {% if game.image %}<img class="cover" src="{{ url_for('static', filename=game.image) }}" alt="{{ game.name }}">{% endif %}
+            <h3>{{ game.name }}</h3>
+            <p>{{ game.description }}</p>
+            <p class="price">{{ game.price|uah }}</p>
+        </article>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="container section perks">
+    <div class="perk"><strong>Ігротека щоп'ятниці</strong><span>Приходьте зіграти в будь-яку гру з полиці перед покупкою.</span></div>
+    <div class="perk"><strong>Доставка по Україні</strong><span>Відправляємо Новою поштою в день замовлення.</span></div>
+    <div class="perk"><strong>Порада консультанта</strong><span>Підберемо гру під кількість гравців і вік.</span></div>
+</section>
+{% endblock %}

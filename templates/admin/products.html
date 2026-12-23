@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Товари{% endblock %}
+{% block content %}
+<section class="container section">
+    <h1>Адмін-панель</h1>
+    {% include "admin/_nav.html" %}
+    <div class="row-between">
+        <h2>Товари ({{ products|length }})</h2>
+        <a class="btn btn--small" href="{{ url_for('admin.product_new') }}">+ Додати гру</a>
+    </div>
+    <div class="table-wrap">
+    <table class="table">
+        <thead><tr><th>ID</th><th></th><th>Назва</th><th>Ціна</th><th></th></tr></thead>
+        <tbody>
+        {% for p in products %}
+        <tr>
+            <td>{{ p.id }}</td>
+            <td>{% if p.image %}<img class="thumb" src="{{ url_for('static', filename=p.image) }}" alt="">{% endif %}</td>
+            <td>{{ p.name }}</td><td>{{ p.price|uah }}</td>
+            <td class="actions">
+                <a class="btn btn--ghost btn--small" href="{{ url_for('admin.product_edit', product_id=p.id) }}">Редагувати</a>
+                <form method="post" action="{{ url_for('admin.product_delete', product_id=p.id) }}">
+                    <button class="btn btn--danger btn--small">Видалити</button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+    </div>
+</section>
+{% endblock %}

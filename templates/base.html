@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Кубик{% endblock %} · магазин настільних ігор</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="icon" href="{{ url_for('static', filename='img/dice.svg') }}">
+</head>
+<body>
+<header class="header">
+    <div class="container header__row">
+        <a class="logo" href="{{ url_for('home') }}">
+            <img src="{{ url_for('static', filename='img/dice.svg') }}" alt="" width="34" height="34">
+            <span>Кубик</span>
+        </a>
+        <input type="checkbox" id="menu-toggle" class="menu-toggle" aria-label="Меню">
+        <label for="menu-toggle" class="burger"><span></span><span></span><span></span></label>
+        <nav class="nav">
+            <a href="{{ url_for('home') }}" class="{{ 'active' if request.endpoint == 'home' }}">Головна</a>
+            <a href="{{ url_for('shop.shop') }}" class="{{ 'active' if request.endpoint == 'shop.shop' }}">Каталог</a>
+            <a href="{{ url_for('feedback.feedback') }}" class="{{ 'active' if request.endpoint == 'feedback.feedback' }}">Відгуки</a>
+            <a href="{{ url_for('about') }}" class="{{ 'active' if request.endpoint == 'about' }}">Про нас</a>
+            <a href="{{ url_for('admin.dashboard') }}" class="{{ 'active' if request.blueprint == 'admin' }}">Адмін</a>
+            <a href="{{ url_for('shop.cart') }}" class="cart-link {{ 'active' if request.endpoint == 'shop.cart' }}">🛒 Кошик <b>{{ cart_count }}</b></a>
+        </nav>
+    </div>
+</header>
+
+<main>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+    <div class="container flashes">
+        {% for category, text in messages %}<div class="flash flash--{{ category }}">{{ text }}</div>{% endfor %}
+    </div>
+    {% endif %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+</main>
+
+<footer class="footer">
+    <div class="container footer__row">
+        <span>© {{ current_year }} «Кубик» — магазин настільних ігор</span>
+        <span>Луцьк, вул. Лесі Українки, 12 · щодня 10:00–20:00</span>
+    </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Відгуки{% endblock %}
+{% block content %}
+<section class="page-head">
+    <div class="container">
+        <h1>Залиште відгук</h1>
+        <p>Розкажіть, як вам гра чи обслуговування. Ми читаємо кожен відгук.</p>
+    </div>
+</section>
+<section class="container section">
+    <form class="form" method="post">
+        <label>Ім'я<input name="name" value="{{ form.get('name', '') }}" required></label>
+        <label>Email<input name="email" type="email" value="{{ form.get('email', '') }}" required></label>
+        <label>Повідомлення<textarea name="message" rows="5" required>{{ form.get('message', '') }}</textarea></label>
+        <button class="btn">Надіслати</button>
+    </form>
+</section>
+{% endblock %}

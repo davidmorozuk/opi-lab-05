@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Нова гра' if is_new else 'Редагування' }}{% endblock %}
+{% block content %}
+<section class="container section">
+    <h1>{{ 'Нова гра' if is_new else 'Редагування гри' }}</h1>
+    {% include "admin/_nav.html" %}
+    <form class="form" method="post">
+        <label>Назва<input name="name" value="{{ product['name'] or '' }}" required></label>
+        <label>Опис<textarea name="description" rows="3">{{ product['description'] or '' }}</textarea></label>
+        <label>Ціна, грн<input name="price" value="{{ product['price'] or '' }}" required></label>
+        <label>Зображення (шлях у static, напр. img/games/dixit.svg)<input name="image" value="{{ product['image'] or '' }}"></label>
+        <div class="actions">
+            <button class="btn">Зберегти</button>
+            <a class="btn btn--ghost" href="{{ url_for('admin.products') }}">Скасувати</a>
+        </div>
+    </form>
+</section>
+{% endblock %}

@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Каталог{% endblock %}
+{% block content %}
+<section class="page-head">
+    <div class="container">
+        <h1>Каталог ігор</h1>
+        <p>Усі ігри є в наявності. Додайте гру в кошик і оформіть замовлення з доставкою.</p>
+    </div>
+</section>
+<section class="container section">
+    {% if products %}
+    <div class="cards">
+        {% for p in products %}
+        <article class="card product">
+            {% if p.image %}<img class="cover" src="{{ url_for('static', filename=p.image) }}" alt="{{ p.name }}">{% endif %}
+            <h3>{{ p.name }}</h3>
+            <p>{{ p.description }}</p>
+            <div class="product__bottom">
+                <span class="price">{{ p.price|uah }}</span>
+                <form method="post" action="{{ url_for('shop.add_to_cart', product_id=p.id) }}">
+                    <button class="btn btn--small">У кошик</button>
+                </form>
+            </div>
+        </article>
+        {% endfor %}
+    </div>
+    {% else %}
+    <p>Каталог порожній.</p>
+    {% endif %}
+</section>
+{% endblock %}

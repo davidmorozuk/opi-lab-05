@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Адмін-панель{% endblock %}
+{% block content %}
+<section class="container section">
+    <h1>Адмін-панель</h1>
+    {% include "admin/_nav.html" %}
+
+    <h2>Замовлення ({{ orders|length }})</h2>
+    {% if orders %}
+    <div class="table-wrap">
+    <table class="table">
+        <thead><tr><th>№</th><th>Дата</th><th>Покупець</th><th>Телефон</th><th>Сума</th><th>Статус</th><th></th></tr></thead>
+        <tbody>
+        {% for o in orders %}
+        <tr>
+            <td>{{ o.id }}</td><td>{{ o.created_at }}</td><td>{{ o.customer }}</td><td>{{ o.phone }}</td>
+            <td>{{ o.total|uah }}</td><td><span class="badge">{{ o.status }}</span></td>
+            <td><a class="btn btn--ghost btn--small" href="{{ url_for('admin.order', order_id=o.id) }}">Деталі</a></td>
+        </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+    </div>
+    {% else %}<p>Замовлень ще немає.</p>{% endif %}
+
+    <h2>Відгуки ({{ feedback|length }})</h2>
+    {% for f in feedback %}
+    <div class="review">
+        <div><b>{{ f.name }}</b> <span class="muted">{{ f.email }} · {{ f.created_at }}</span><p>{{ f.message }}</p></div>
+        <form method="post" action="{{ url_for('admin.feedback_delete', feedback_id=f.id) }}">
+            <button class="btn btn--danger btn--small">Видалити</button>
+        </form>
+    </div>
+    {% else %}<p>Відгуків немає.</p>{% endfor %}
+</section>
+{% endblock %}
